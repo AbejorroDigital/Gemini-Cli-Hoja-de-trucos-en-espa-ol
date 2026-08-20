@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Gemini CLI - Formato Imprimible</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Print-specific adjustments */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 11pt;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-break-inside {
+                break-inside: avoid;
+            }
+
+            .print-border {
+                border-color: #cbd5e1 !important;
+            }
+
+            header {
+                background: none !important;
+                color: #0f172a !important;
+                border-bottom: 2px solid #0f172a !important;
+                padding: 1rem 0 !important;
+            }
+
+            header h1 {
+                color: #0f172a !important;
+                font-size: 22pt !important;
+            }
+
+            header p {
+                color: #475569 !important;
+            }
+
+            table {
+                font-size: 9.5pt !important;
+            }
+
+            th {
+                background-color: #f1f5f9 !important;
+                color: #0f172a !important;
+                border-bottom: 2px solid #334155 !important;
+            }
+
+            td,
+            th {
+                border-color: #e2e8f0 !important;
+                padding: 6px 8px !important;
+            }
+
+            tr {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen selection:bg-blue-600 selection:text-white">
+
+    <header
+        class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border-b border-slate-800 py-6 px-6 sm:px-12 shadow-xl print:shadow-none">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-400"></span> Documentación Oficial • Referencia de
+                    Bolsillo
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Gemini CLI Cheatsheet</h1>
+                <p class="text-slate-400 text-sm mt-1">Guía completa de referencia rápida para comandos, argumentos,
+                    opciones y extensiones de la CLI de Gemini.</p>
+            </div>
+            <!-- Print Button (Hidden on actual print) -->
+            <div class="no-print flex items-center gap-3">
+                <button onclick="window.print()"
+                    class="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded-xl shadow-lg transition-all transform active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    Imprimir / Guardar PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-12 py-8 space-y-10">
+
+        <!-- Table 1: CLI Commands -->
+        <section class="print-break-inside space-y-3">
+            <div class="border-b border-slate-700 pb-2 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-blue-400">⌨️</span> Comandos CLI principales
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">CLI Commands</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60 shadow-md">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-800 text-slate-200 uppercase tracking-wider border-b border-slate-700">
+                            <th class="p-3 font-semibold w-1/3">Comando</th>
+                            <th class="p-3 font-semibold w-1/3">Descripción</th>
+                            <th class="p-3 font-semibold w-1/3">Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini</td>
+                            <td class="p-3">Iniciar REPL interactivo</td>
+                            <td class="p-3 code-font text-slate-400">gemini</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini -p "query"</td>
+                            <td class="p-3">Consulta no interactiva</td>
+                            <td class="p-3 code-font text-slate-400">gemini -p "summarize README.md"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini "query"</td>
+                            <td class="p-3">Consulta y continúa interactivamente</td>
+                            <td class="p-3 code-font text-slate-400">gemini "explain this project"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">cat file | gemini</td>
+                            <td class="p-3">Procesar contenido por tubería (pipe)</td>
+                            <td class="p-3 code-font text-slate-400">cat logs.txt | gemini<br>Get-Content logs.txt |
+                                gemini</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini -i "query"</td>
+                            <td class="p-3">Ejecutar y continuar interactivo</td>
+                            <td class="p-3 code-font text-slate-400">gemini -i "What is the purpose...?"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini -r "latest"</td>
+                            <td class="p-3">Continuar sesión más reciente</td>
+                            <td class="p-3 code-font text-slate-400">gemini -r "latest"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini -r "latest" "query"</td>
+                            <td class="p-3">Continuar sesión con nuevo prompt</td>
+                            <td class="p-3 code-font text-slate-400">gemini -r "latest" "Check for type errors"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini -r "&lt;session-id&gt;"</td>
+                            <td class="p-3">Reanudar sesión por ID</td>
+                            <td class="p-3 code-font text-slate-400">gemini -r "abc123" "Finish this PR"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini update</td>
+                            <td class="p-3">Actualizar a la última versión</td>
+                            <td class="p-3 code-font text-slate-400">gemini update</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini extensions</td>
+                            <td class="p-3">Gestionar extensiones</td>
+                            <td class="p-3 text-slate-400 italic">Ver sección de extensiones</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-blue-300 font-semibold">gemini mcp</td>
+                            <td class="p-3">Configurar servidores MCP</td>
+                            <td class="p-3 text-slate-400 italic">Ver sección de MCP</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Table 2: Positional Arguments -->
+        <section class="print-break-inside space-y-3">
+            <div class="border-b border-slate-700 pb-2 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-emerald-400">📌</span> Argumentos posicionales
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">Positional Arguments</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60 shadow-md">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-800 text-slate-200 uppercase tracking-wider border-b border-slate-700">
+                            <th class="p-3 font-semibold w-1/4">Argumento</th>
+                            <th class="p-3 font-semibold w-1/4">Tipo</th>
+                            <th class="p-3 font-semibold w-2/4">Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 code-font text-emerald-300 font-semibold">query</td>
+                            <td class="p-3">string (variadic)</td>
+                            <td class="p-3">Prompt posicional. Por defecto modo interactivo en TTY. Usa <code
+                                    class="code-font text-amber-300">-p/--prompt</code> para no interactivo.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Table 3: Interactive Commands -->
+        <section class="print-break-inside space-y-3">
+            <div class="border-b border-slate-700 pb-2 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-amber-400">💬</span> Comandos interactivos (REPL)
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">Interactive Commands</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60 shadow-md">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-800 text-slate-200 uppercase tracking-wider border-b border-slate-700">
+                            <th class="p-3 font-semibold w-1/3">Comando Slash</th>
+                            <th class="p-3 font-semibold w-2/3">Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 code-font text-amber-300 font-semibold">/skills reload</td>
+                            <td class="p-3">Recargar habilidades descubiertas desde el disco</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-amber-300 font-semibold">/agents reload</td>
+                            <td class="p-3">Recargar el registro de agentes</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-amber-300 font-semibold">/commands list</td>
+                            <td class="p-3">Listar comandos slash personalizados disponibles</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-amber-300 font-semibold">/commands reload</td>
+                            <td class="p-3">Recargar comandos slash personalizados</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-amber-300 font-semibold">/memory reload</td>
+                            <td class="p-3">Recargar archivos de contexto (ej. <code class="code-font">GEMINI.md</code>)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-amber-300 font-semibold">/mcp reload</td>
+                            <td class="p-3">Reiniciar y recargar servidores MCP</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-amber-300 font-semibold">/extensions reload</td>
+                            <td class="p-3">Recargar todas las extensiones activas</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-amber-300 font-semibold">/help</td>
+                            <td class="p-3">Mostrar ayuda para todos los comandos</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-amber-300 font-semibold">/quit</td>
+                            <td class="p-3">Salir de la sesión interactiva</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Table 4: CLI Options -->
+        <section class="print-break-inside space-y-3">
+            <div class="border-b border-slate-700 pb-2 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-purple-400">⚙️</span> Opciones de la CLI
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">CLI Options</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60 shadow-md">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-800 text-slate-200 uppercase tracking-wider border-b border-slate-700">
+                            <th class="p-3 font-semibold">Opción</th>
+                            <th class="p-3 font-semibold">Alias</th>
+                            <th class="p-3 font-semibold">Tipo</th>
+                            <th class="p-3 font-semibold">Por defecto</th>
+                            <th class="p-3 font-semibold">Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--debug</td>
+                            <td class="p-3 code-font">-d</td>
+                            <td class="p-3">boolean</td>
+                            <td class="p-3 code-font">false</td>
+                            <td class="p-3">Ejecutar en modo depuración con logs detallados</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--version</td>
+                            <td class="p-3 code-font">-v</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Mostrar número de versión de la CLI y salir</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--help</td>
+                            <td class="p-3 code-font">-h</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Mostrar información de ayuda</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--model</td>
+                            <td class="p-3 code-font">-m</td>
+                            <td class="p-3">string</td>
+                            <td class="p-3 code-font">auto</td>
+                            <td class="p-3">Modelo a utilizar. Ver sección de modelos</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--prompt</td>
+                            <td class="p-3 code-font">-p</td>
+                            <td class="p-3">string</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Texto del prompt. Fuerza modo no interactivo</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--prompt-interactive</td>
+                            <td class="p-3 code-font">-i</td>
+                            <td class="p-3">string</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Ejecutar prompt y continuar en modo interactivo</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--worktree</td>
+                            <td class="p-3 code-font">-w</td>
+                            <td class="p-3">string</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Iniciar en nuevo git worktree (requiere configuración)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--sandbox</td>
+                            <td class="p-3 code-font">-s</td>
+                            <td class="p-3">boolean</td>
+                            <td class="p-3 code-font">false</td>
+                            <td class="p-3">Ejecutar en entorno aislado</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--skip-trust</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">boolean</td>
+                            <td class="p-3 code-font">false</td>
+                            <td class="p-3">Omitir verificación de confianza del workspace</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--approval-mode</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">string</td>
+                            <td class="p-3 code-font">default</td>
+                            <td class="p-3">Modo de aprobación (<code class="code-font">default</code>, <code
+                                    class="code-font">auto_edit</code>, <code class="code-font">yolo</code>, <code
+                                    class="code-font">plan</code>)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--yolo</td>
+                            <td class="p-3 code-font">-y</td>
+                            <td class="p-3">boolean</td>
+                            <td class="p-3 code-font">false</td>
+                            <td class="p-3"><strong>Deprecado.</strong> Auto-aprobar acciones (usar approval-mode)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--experimental-acp</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">boolean</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Iniciar en modo ACP (Agent Code Pilot). Experimental</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--experimental-zed-integration</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">boolean</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Integración con editor Zed. Experimental</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--allowed-mcp-server-names</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">array</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Nombres permitidos de servidores MCP (separados por coma)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--allowed-tools</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">array</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3"><strong>Deprecado.</strong> Herramientas sin confirmación</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--extensions</td>
+                            <td class="p-3 code-font">-e</td>
+                            <td class="p-3">array</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Lista de extensiones a usar</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--list-extensions</td>
+                            <td class="p-3 code-font">-l</td>
+                            <td class="p-3">boolean</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Listar extensiones disponibles y salir</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--resume</td>
+                            <td class="p-3 code-font">-r</td>
+                            <td class="p-3">string</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Reanudar sesión previa ("latest" o índice numérico)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--list-sessions</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">boolean</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Listar sesiones del proyecto actual y salir</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--delete-session</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">string</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Eliminar sesión por índice numérico</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--include-directories</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">array</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Directorios adicionales para incluir en el workspace</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--screen-reader</td>
+                            <td class="p-3 code-font">-</td>
+                            <td class="p-3">boolean</td>
+                            <td class="p-3">-</td>
+                            <td class="p-3">Habilitar modo lector de pantalla para accesibilidad</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-purple-300 font-semibold">--output-format</td>
+                            <td class="p-3 code-font">-o</td>
+                            <td class="p-3">string</td>
+                            <td class="p-3 code-font">text</td>
+                            <td class="p-3">Formato de salida (<code class="code-font">text</code>, <code
+                                    class="code-font">json</code>, <code class="code-font">stream-json</code>)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Table 5: Model Selection -->
+        <section class="print-break-inside space-y-3">
+            <div class="border-b border-slate-700 pb-2 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-rose-400">🧠</span> Selección de modelos
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">Model Selection</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60 shadow-md">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-800 text-slate-200 uppercase tracking-wider border-b border-slate-700">
+                            <th class="p-3 font-semibold w-1/4">Alias</th>
+                            <th class="p-3 font-semibold w-1/4">Resuelve a</th>
+                            <th class="p-3 font-semibold w-2/4">Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 code-font text-rose-300 font-bold">auto</td>
+                            <td class="p-3 code-font text-slate-400">gemini-2.5-pro / gemini-3-pro-preview</td>
+                            <td class="p-3"><strong>Por defecto.</strong> Usa modelo de vista previa si está activo, de
+                                lo contrario pro estándar.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-rose-300 font-bold">pro</td>
+                            <td class="p-3 code-font text-slate-400">gemini-2.5-pro / gemini-3-pro-preview</td>
+                            <td class="p-3">Para tareas complejas de razonamiento.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-rose-300 font-bold">flash</td>
+                            <td class="p-3 code-font text-slate-400">gemini-2.5-flash</td>
+                            <td class="p-3">Modelo rápido y equilibrado para la mayoría de tareas.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-rose-300 font-bold">flash-lite</td>
+                            <td class="p-3 code-font text-slate-400">gemini-2.5-flash-lite</td>
+                            <td class="p-3">Modelo más rápido optimizado para tareas sencillas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Table 6: Extensions Management -->
+        <section class="print-break-inside space-y-3">
+            <div class="border-b border-slate-700 pb-2 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-teal-400">🧩</span> Gestión de extensiones
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">Extensions Management</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60 shadow-md">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-800 text-slate-200 uppercase tracking-wider border-b border-slate-700">
+                            <th class="p-3 font-semibold w-1/3">Comando</th>
+                            <th class="p-3 font-semibold w-1/3">Descripción</th>
+                            <th class="p-3 font-semibold w-1/3">Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions install &lt;source&gt;
+                            </td>
+                            <td class="p-3">Instalar extensión desde URL Git o ruta local</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions install
+                                https://github.com/user/my-ext</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">... --ref &lt;ref&gt;</td>
+                            <td class="p-3">Instalar desde rama/tag/commit específico</td>
+                            <td class="p-3 code-font text-slate-400">... --ref develop</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">... --auto-update</td>
+                            <td class="p-3">Instalar con auto-actualización habilitada</td>
+                            <td class="p-3 code-font text-slate-400">... --auto-update</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions uninstall &lt;name&gt;
+                            </td>
+                            <td class="p-3">Desinstalar una o más extensiones</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions uninstall my-extension</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions list</td>
+                            <td class="p-3">Listar extensiones instaladas</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions list</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions update &lt;name&gt;</td>
+                            <td class="p-3">Actualizar extensión específica</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions update my-extension</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions update --all</td>
+                            <td class="p-3">Actualizar todas las extensiones</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions update --all</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions enable &lt;name&gt;</td>
+                            <td class="p-3">Habilitar una extensión</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions enable my-extension</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions disable &lt;name&gt;
+                            </td>
+                            <td class="p-3">Deshabilitar una extensión</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions disable my-extension</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions link &lt;path&gt;</td>
+                            <td class="p-3">Vincular extensión local para desarrollo</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions link /path/to/extension</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions new &lt;path&gt;</td>
+                            <td class="p-3">Crear nueva extensión desde plantilla</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions new ./my-extension</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-teal-300 font-bold">gemini extensions validate &lt;path&gt;
+                            </td>
+                            <td class="p-3">Validar estructura de extensión</td>
+                            <td class="p-3 code-font text-slate-400">gemini extensions validate ./my-extension</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Table 7: MCP Server Management -->
+        <section class="print-break-inside space-y-3">
+            <div class="border-b border-slate-700 pb-2 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-cyan-400">🔌</span> Gestión de servidores MCP
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">MCP Server Management</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60 shadow-md">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-800 text-slate-200 uppercase tracking-wider border-b border-slate-700">
+                            <th class="p-3 font-semibold w-1/3">Comando</th>
+                            <th class="p-3 font-semibold w-1/3">Descripción</th>
+                            <th class="p-3 font-semibold w-1/3">Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 code-font text-cyan-300 font-bold">gemini mcp add &lt;name&gt;
+                                &lt;command&gt;</td>
+                            <td class="p-3">Añadir servidor MCP basado en stdio</td>
+                            <td class="p-3 code-font text-slate-400">gemini mcp add github npx -y
+                                @modelcontextprotocol/server-github</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-cyan-300 font-bold">... --transport http</td>
+                            <td class="p-3">Añadir servidor MCP basado en HTTP</td>
+                            <td class="p-3 code-font text-slate-400">gemini mcp add api-server http://localhost:3000
+                                --transport http</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-cyan-300 font-bold">... --env KEY=value</td>
+                            <td class="p-3">Añadir con variables de entorno</td>
+                            <td class="p-3 code-font text-slate-400">gemini mcp add slack node server.js --env
+                                SLACK_TOKEN=xoxb-xxx</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-cyan-300 font-bold">... --scope user</td>
+                            <td class="p-3">Añadir con alcance de usuario</td>
+                            <td class="p-3 code-font text-slate-400">gemini mcp add db node db-server.js --scope user
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-cyan-300 font-bold">... --include-tools tool1,tool2</td>
+                            <td class="p-3">Añadir con herramientas específicas</td>
+                            <td class="p-3 code-font text-slate-400">... --include-tools list_repos,get_pr</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-cyan-300 font-bold">gemini mcp remove &lt;name&gt;</td>
+                            <td class="p-3">Eliminar un servidor MCP</td>
+                            <td class="p-3 code-font text-slate-400">gemini mcp remove github</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-cyan-300 font-bold">gemini mcp list</td>
+                            <td class="p-3">Listar servidores MCP configurados</td>
+                            <td class="p-3 code-font text-slate-400">gemini mcp list</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Table 8: Skills Management -->
+        <section class="print-break-inside space-y-3">
+            <div class="border-b border-slate-700 pb-2 flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-indigo-400">⚡</span> Gestión de habilidades (Skills)
+                </h2>
+                <span class="text-xs text-slate-400 font-mono">Skills Management</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950/60 shadow-md">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-800 text-slate-200 uppercase tracking-wider border-b border-slate-700">
+                            <th class="p-3 font-semibold w-1/3">Comando</th>
+                            <th class="p-3 font-semibold w-1/3">Descripción</th>
+                            <th class="p-3 font-semibold w-1/3">Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 code-font text-indigo-300 font-bold">gemini skills list</td>
+                            <td class="p-3">Listar habilidades de agentes descubiertas</td>
+                            <td class="p-3 code-font text-slate-400">gemini skills list</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-indigo-300 font-bold">gemini skills install &lt;source&gt;
+                            </td>
+                            <td class="p-3">Instalar habilidad desde Git, ruta o archivo</td>
+                            <td class="p-3 code-font text-slate-400">gemini skills install https://github.com/u/repo
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-indigo-300 font-bold">gemini skills link &lt;path&gt;</td>
+                            <td class="p-3">Vincular habilidades locales vía symlink</td>
+                            <td class="p-3 code-font text-slate-400">gemini skills link /path/to/my-skills</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-indigo-300 font-bold">gemini skills uninstall &lt;name&gt;
+                            </td>
+                            <td class="p-3">Desinstalar habilidad de agente</td>
+                            <td class="p-3 code-font text-slate-400">gemini skills uninstall my-skill</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-indigo-300 font-bold">gemini skills enable &lt;name&gt;</td>
+                            <td class="p-3">Habilitar habilidad de agente</td>
+                            <td class="p-3 code-font text-slate-400">gemini skills enable my-skill</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-indigo-300 font-bold">gemini skills disable &lt;name&gt;</td>
+                            <td class="p-3">Deshabilitar habilidad de agente</td>
+                            <td class="p-3 code-font text-slate-400">gemini skills disable my-skill</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-indigo-300 font-bold">gemini skills enable --all</td>
+                            <td class="p-3">Habilitar todas las habilidades</td>
+                            <td class="p-3 code-font text-slate-400">gemini skills enable --all</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 code-font text-indigo-300 font-bold">gemini skills disable --all</td>
+                            <td class="p-3">Deshabilitar todas las habilidades</td>
+                            <td class="p-3 code-font text-slate-400">gemini skills disable --all</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-800 mt-16 py-6 px-4 text-center text-xs text-slate-500">
+        <p>Gemini CLI Cheatsheet • Documentación oficial traducida al español en formato tabular optimizado para
+            impresión.</p>
+    </footer>
+
+</body>
+
+</html>
